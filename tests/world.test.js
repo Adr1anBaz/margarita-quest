@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createWorld,step,resetWorld} from '../src/world.js';
+test('gravity lands on the floor without crossing it',()=>{const w=createWorld();for(let i=0;i<120;i++)step(w,{},1/60);assert.equal(w.player.y,306);assert.equal(w.player.grounded,true);});
+test('jump lifts grounded player',()=>{const w=createWorld();step(w,{},.016);step(w,{jump:true},.016);assert.ok(w.player.vy<0);});
+test('movement and side collision',()=>{const w=createWorld();w.player.x=665;w.player.y=306;for(let i=0;i<30;i++)step(w,{right:true},1/60);assert.ok(w.player.x<=684);});
+test('coins are collected once',()=>{const w=createWorld();w.player.x=w.coins[0].x;w.player.y=w.coins[0].y;step(w,{},0);assert.equal(w.score,1);step(w,{},0);assert.equal(w.score,1);});
+test('fall resets to safe checkpoint',()=>{const w=createWorld();w.player.y=500;step(w,{},.016);assert.equal(w.deaths,1);assert.ok(w.player.y<400);});
+test('enemy contact respawns and stomping removes enemy',()=>{const w=createWorld();const e=w.enemies[0];w.player.x=e.x;w.player.y=e.y;step(w,{},0);assert.equal(w.deaths,1);const e2=w.enemies[1];w.player.x=e2.x;w.player.y=e2.y-23;w.player.vy=60;step(w,{},.02);assert.equal(e2.alive,false);});
+test('flower wins and freezes simulation; reset restores level',()=>{const w=createWorld();w.player.x=w.flower.x;w.player.y=w.flower.y;step(w,{},0);assert.equal(w.won,true);const x=w.player.x;step(w,{right:true},.016);assert.equal(w.player.x,x);resetWorld(w);assert.equal(w.won,false);assert.equal(w.score,0);assert.equal(w.player.x,60);});
