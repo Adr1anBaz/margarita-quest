@@ -12,7 +12,7 @@
       <div class="overlay win-overlay" id="win-panel" hidden><div class="panel"><canvas id="reward" width="120" height="120" aria-label="Margarita de pétalos blancos y centro amarillo"></canvas><h2>Aquí tienes una flor</h2><button class="primary" id="replay">Volver a jugar ↻</button></div></div>
       <span class="game-hint" id="hint" hidden>Encuentra la margarita →</span>
     </div>
-    <div class="console-bottom"><span><span class="key">←</span><span class="key">→</span> moverte <span class="key space-key">espacio</span> saltar</span><span class="checkpoint" id="status" aria-live="polite">La aventura empieza aquí</span></div>
+    <div class="console-bottom"><span><span class="key">←</span><span class="key">→</span> moverte <span class="key space-key">espacio</span> saltar</span><span id="status" hidden></span></div>
   </section>
   <div class="touch-controls" aria-label="Controles táctiles"><div><button data-control="left" aria-label="Mover a la izquierda">←</button><button data-control="right" aria-label="Mover a la derecha">→</button></div><button data-control="jump" class="jump-control" aria-label="Saltar">Saltar ↑</button></div>
 </main><script type="module" src="./src/game.js"></script>
